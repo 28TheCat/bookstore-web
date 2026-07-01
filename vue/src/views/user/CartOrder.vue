@@ -18,7 +18,7 @@
           />
           <!-- 支付方式选择 -->
           <div class="pay-method-div">
-            <span class="pay-label">支付方式：</span>
+            <span class="pay-label">支付方式�?/span>
             <div class="pay-methods">
               <label 
                 v-for="method in payMethods" 
@@ -38,8 +38,8 @@
               </router-link>
             </div>
             <div id="shopping_total">
-              <span class="total-price-text">应付金额：<span class="red">￥{{ $formatPrice(cartBooks.total) }}</span></span>
-              <a @click="toPay()" class="total_btn" style="color:#fff">去支付</a>
+              <span class="total-price-text">应付金额�?span class="red">￥{{ $formatPrice(cartBooks.total) }}</span></span>
+              <a @click="toPay()" class="total_btn" style="color:#fff">去支�?/a>
             </div>
           </div>
         </div>
@@ -79,7 +79,7 @@ export default {
       user: storage.get("user"),
       payMethods: [
         { value: 1, label: '微信支付', icon: WechatPayIcon },
-        { value: 2, label: '支付宝', icon: AlipayIcon },
+        { value: 2, label: '支付�?, icon: AlipayIcon },
         { value: 3, label: '银联支付', icon: UnionpayIcon }
       ],
       selectedPayMethod: 1
@@ -89,7 +89,7 @@ export default {
     this.getOrderCart();
   },
   methods: {
-    // 同 ShoppingCart：检测后端返回是否为登录页面或未授权响应（会话失效）
+    // �?ShoppingCart：检测后端返回是否为登录页面或未授权响应（会话失效）
     isSessionExpiredResponse(resp) {
       try {
         if (!resp) return false;
@@ -143,7 +143,7 @@ export default {
       this.$router.push('/admin');
     },
     logout() {
-      this.$axios.get("/user/logoutnew").then(res => {
+      this.$axios.get("/api/user/auth/logout").then(res => {
         if (res.data == "logoutnew") {
           storage.set("user", "");
           delCookie('userId');
@@ -173,7 +173,7 @@ export default {
         bookIds: this.bookIds.split(",")
       };
       this.$axios
-        .post("/cart/orderCart", data, { withCredentials: true })
+        .get("/api/user/cart", { params: data, withCredentials: true })
         .then(res => {
           if (this.isSessionExpiredResponse(res)) {
             this.handleSessionExpired('登录状态已失效，请重新登录');
@@ -198,9 +198,9 @@ export default {
         return;
       }
 
-      // 从购物车下单：先创建订单再支付
+      // 从购物车下单：先创建订单再支�?
       const createOrderData = {
-        express: "标准快递",
+        express: "标准快�?,
         payMethod: this.selectedPayMethod,
         status: 0
       };
@@ -212,10 +212,10 @@ export default {
       })
         .then(() => {
           this.$axios
-            .post("/order/createOrder", createOrderData, { withCredentials: true })
+            .post("/api/user/orders", createOrderData, { withCredentials: true })
             .then(res => {
               if (this.isSessionExpiredResponse(res)) {
-                this.handleSessionExpired('登录状态已失效，无法创建订单');
+                this.handleSessionExpired('登录状态已失效，无法创建订�?);
                 return;
               }
               
@@ -232,15 +232,15 @@ export default {
             })
             .catch(err => {
               if (err && err.response && err.response.status === 401) {
-                this.handleSessionExpired('登录状态已失效，无法创建订单');
+                this.handleSessionExpired('登录状态已失效，无法创建订�?);
                 return;
               }
               console.error('创建订单错误:', err);
-              this.$message.error('创建订单时发生错误，请稍后重试');
+              this.$message.error('创建订单时发生错误，请稍后重�?);
             });
         })
         .catch(() => {
-          this.$message.info('已取消下单');
+          this.$message.info('已取消下�?);
         });
     },
     doPay(orderId) {
@@ -256,10 +256,10 @@ export default {
       })
         .then(() => {
           this.$axios
-            .post("/order/payOrder", payOrderData, { withCredentials: true })
+            .put(`/api/user/orders/${orderId}/pay`, payOrderData, { withCredentials: true })
             .then(payRes => {
               if (this.isSessionExpiredResponse(payRes)) {
-                this.handleSessionExpired('登录状态已失效，无法支付');
+                this.handleSessionExpired('登录状态已失效，无法支�?);
                 return;
               }
 
@@ -278,15 +278,15 @@ export default {
             })
             .catch(err => {
               if (err && err.response && err.response.status === 401) {
-                this.handleSessionExpired('登录状态已失效，无法支付');
+                this.handleSessionExpired('登录状态已失效，无法支�?);
                 return;
               }
               console.error('支付错误:', err);
-              this.$message.error('支付时发生错误，请稍后重试');
+              this.$message.error('支付时发生错误，请稍后重�?);
             });
         })
         .catch(() => {
-          this.$message.info('已取消支付');
+          this.$message.info('已取消支�?);
         });
     },
     checkUrl(url) {
@@ -306,7 +306,7 @@ export default {
 </script>
 
 <style scoped>
-@import url('../assets/styles/cart-common.css');
+@import url('@/assets/css/cart-common.css');
 
 /* CartOrder specific styles - payment methods */
 .pay-method-div {

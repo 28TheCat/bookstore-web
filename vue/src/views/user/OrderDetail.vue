@@ -57,7 +57,7 @@ export default {
       }
       this.loading = true
       this.$axios
-        .get(`/order/detail/${this.orderId}`, { withCredentials: true })
+        .get(`/api/user/orders/${this.orderId}`, { withCredentials: true })
         .then(res => {
           this.orderDetail = res.data
         })
@@ -70,10 +70,7 @@ export default {
     },
     payOrder() {
       this.$axios
-        .post('/order/payOrder', {
-          orderId: this.orderId,
-          paymentType: 1
-        }, { withCredentials: true })
+        .put(`/api/user/orders/${this.orderId}/pay`, null, { withCredentials: true })
         .then(res => {
           const result = res.data
           if (!result || result.code !== 200) {
@@ -89,9 +86,7 @@ export default {
     },
     cancelOrder() {
       this.$axios
-        .post('/order/cancel', {
-          orderId: this.orderId
-        }, { withCredentials: true })
+        .put(`/api/user/orders/${this.orderId}/cancel`, null, { withCredentials: true })
         .then(res => {
           const result = res.data
           if (!result || result.code !== 200) {

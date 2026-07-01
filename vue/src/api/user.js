@@ -7,9 +7,25 @@ import request from '@/utils/request'
  */
 export function getUserList(query) {
   return request({
-    url: '/admin/user/list',
+    url: '/admin/users',
     method: 'get',
     params: query
+  })
+}
+
+export function getUserPage(pageNum, pageSize, query = {}) {
+  return getUserList({
+    ...query,
+    pageNum,
+    pageSize
+  })
+}
+
+export function createUser(data) {
+  return request({
+    url: '/admin/users',
+    method: 'post',
+    data
   })
 }
 
@@ -20,7 +36,7 @@ export function getUserList(query) {
  */
 export function getUserById(id) {
   return request({
-    url: `/admin/user/${id}`,
+    url: `/admin/users/${id}`,
     method: 'get'
   })
 }
@@ -33,9 +49,16 @@ export function getUserById(id) {
  */
 export function updateUser(id, data) {
   return request({
-    url: `/admin/user/${id}`,
+    url: `/admin/users/${id}`,
     method: 'put',
     data
+  })
+}
+
+export function deleteUser(id) {
+  return request({
+    url: `/admin/users/${id}`,
+    method: 'delete'
   })
 }
 
@@ -46,7 +69,7 @@ export function updateUser(id, data) {
  */
 export function register(data) {
   return request({
-    url: '/user/register',
+    url: '/user/auth/register',
     method: 'post',
     data
   })
@@ -59,7 +82,7 @@ export function register(data) {
  */
 export function checkUserExist(username) {
   return request({
-    url: '/user/checkUserExist',
+    url: '/user/auth/check-user-exist',
     method: 'get',
     params: { username }
   })

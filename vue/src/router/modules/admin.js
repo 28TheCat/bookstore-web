@@ -5,7 +5,7 @@ const adminRoutes = [
     path: '/admin',
     name: 'admin-layout',
     redirect: '/admin/dashboard',
-    component: () => import('@/views/admin/Layout.vue'),
+    component: () => import('@/components/admin/AdminLayout.vue'),
     meta: { requireAuth: true, roles: ['admin'] },
     children: [
       {

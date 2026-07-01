@@ -148,7 +148,7 @@ export default {
         status: this.activeStatus
       };
       this.$axios
-        .post("/order/list", data, { withCredentials: true })
+        .get("/api/user/orders", { params: data, withCredentials: true })
         .then(res => {
           const listData = res.data;
           if (Array.isArray(listData)) {
@@ -185,7 +185,7 @@ export default {
       }).then(() => {
         const data = { orderId };
         this.$axios
-          .post("/order/cancel", data, { withCredentials: true })
+          .put(`/api/user/orders/${orderId}/cancel`, null, { withCredentials: true })
           .then(res => {
             if (res.data && res.data.code === 200) {
               ElMessage.success('订单取消成功');
@@ -209,7 +209,7 @@ export default {
       }).then(() => {
         const data = { orderId };
         this.$axios
-          .post("/order/receipt", data, { withCredentials: true })
+          .put(`/api/user/orders/${orderId}/confirm`, null, { withCredentials: true })
           .then(res => {
             if (res.data && res.data.code === 200) {
               ElMessage.success('确认收货成功');

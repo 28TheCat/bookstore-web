@@ -7,7 +7,7 @@ import request from '@/utils/request'
  */
 export function getRoleList(query) {
   return request({
-    url: '/admin/role/list',
+    url: '/admin/roles',
     method: 'get',
     params: query
   })
@@ -20,7 +20,7 @@ export function getRoleList(query) {
  */
 export function getRoleById(id) {
   return request({
-    url: `/admin/role/${id}`,
+    url: `/admin/roles/${id}`,
     method: 'get'
   })
 }
@@ -32,7 +32,7 @@ export function getRoleById(id) {
  */
 export function addRole(data) {
   return request({
-    url: '/admin/role',
+    url: '/admin/roles',
     method: 'post',
     data
   })
@@ -46,7 +46,7 @@ export function addRole(data) {
  */
 export function updateRole(id, data) {
   return request({
-    url: `/admin/role/${id}`,
+    url: `/admin/roles/${id}`,
     method: 'put',
     data
   })
@@ -59,7 +59,7 @@ export function updateRole(id, data) {
  */
 export function deleteRole(id) {
   return request({
-    url: `/admin/role/${id}`,
+    url: `/admin/roles/${id}`,
     method: 'delete'
   })
 }

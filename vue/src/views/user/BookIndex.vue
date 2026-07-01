@@ -16,13 +16,13 @@
       <el-col :span="12">
         <div class="grid-content bg-purple">
           <router-link :to="{path: 'bookIndex'}" exact>
-            <a title="回到首页">【回到首页】</a>
+            <a title="回到首页">【回到首页�?/a>
           </router-link>欢迎来到云香书屋&nbsp;&nbsp;&nbsp;
           <a
             v-if="user == null||user == ''||user == 'undefined'"
             @click="toLogin"
             style="color:#337ab7;cursor:pointer"
-          >请登录&nbsp;&nbsp;&nbsp;</a>
+          >请登�?nbsp;&nbsp;&nbsp;</a>
           <a
             @click="toUserInfo"
             v-if="user != null&&user != ''&&user != 'undefined'"
@@ -54,7 +54,7 @@
       </el-col>
       <el-col :span="2">
         <div class="grid-content">
-          <img style="width:160px;height:80px;" src="@/assets/book1.jpg" title="回到首页">
+          <img style="width:160px;height:80px;" src="@/assets/img/book1.jpg" title="回到首页">
         </div>
       </el-col>
       <el-col :span="10">
@@ -85,7 +85,7 @@
             class="btn btn-info"
           >
             <span class="glyphicon glyphicon-shopping-cart"></span>
-            我的购物车
+            我的购物�?
           </button>
           <button  v-if="user != null&&user != ''&&user != 'undefined'"
             type="button"
@@ -108,7 +108,7 @@
       <el-col :span="3">
         <div class="grid-content">
           <div class="sidenav" style="width:100%">
-            <a v-for="categorie in bookCategories" :key="categorie.cateId || categorie.id" style="cursor:pointer" @click="tobookList(categorie.cateId || categorie.id)">{{categorie.name || categorie.cateName || '未分类'}}</a>
+            <a v-for="categorie in bookCategories" :key="categorie.cateId || categorie.id" style="cursor:pointer" @click="tobookList(categorie.cateId || categorie.id)">{{categorie.name || categorie.cateName || '未分�?}}</a>
           </div>
         </div>
       </el-col>
@@ -162,7 +162,7 @@
                 <img :src="checkUrl(book.imageUrl || book.bookImg)">
               </a>
               <p class="name">{{book.name || book.bookName || '未知图书'}}</p>
-              <p class="author">{{book.author || book.bookAuthor || '未知作者'}}</p>
+              <p class="author">{{book.author || book.bookAuthor || '未知作�?}}</p>
               <p class="price">
                 <span class="oprice">￥{{ $formatPrice(book.oldPrice || book.bookOldPrice || 0) }}</span>
                 <span style="color:red">￥{{ $formatPrice(book.price || book.bookPrice || 0) }}</span>
@@ -244,7 +244,7 @@ export default defineComponent({
     }
 
     const logout = () => {
-      proxy.$axios.get('/user/logoutnew').then(res => {
+      proxy.$axios.get('/api/user/auth/logout').then(res => {
         if (res.data == 'logoutnew') {
           storage.set('user', '')
           delCookie('userId')
@@ -287,19 +287,19 @@ export default defineComponent({
     }
 
     const getNewBooks = () => {
-      proxy.$axios.get('/newBooks').then(res => {
+      proxy.$axios.get('/api/user/books/new').then(res => {
         books.value = res.data
       })
     }
 
     const getHotBooks = (cateId) => {
-      proxy.$axios.get('/hotBooks/' + cateId).then(res => {
+      proxy.$axios.get('/api/user/books/category/' + cateId).then(res => {
         hotBooks.value = res.data
       })
     }
 
     const getbookCategories = () => {
-      proxy.$axios.get('/bookCategories').then(res => {
+      proxy.$axios.get('/api/user/categories').then(res => {
         bookCategories.value = res.data
       })
     }
@@ -325,7 +325,7 @@ export default defineComponent({
       if (user.value !== undefined && user.value !== null) {
         userId = user.value.userId
       }
-      proxy.$axios.get('/recommenderBooks/' + userId).then(res => {
+      proxy.$axios.get('/api/user/recommendations/' + userId).then(res => {
         recommenderBooks.value = res.data
       })
     }

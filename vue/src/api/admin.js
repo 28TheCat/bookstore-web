@@ -8,7 +8,7 @@ import request from '@/utils/request'
  */
 export function adminLogin(username, password) {
   return request({
-    url: '/admin/login',
+    url: '/admin/auth/login',
     method: 'post',
     data: {
       username,
@@ -23,7 +23,7 @@ export function adminLogin(username, password) {
  */
 export function adminLogout() {
   return request({
-    url: '/admin/logout',
+    url: '/admin/auth/logout',
     method: 'post'
   })
 }
@@ -34,7 +34,7 @@ export function adminLogout() {
  */
 export function getAdminInfo() {
   return request({
-    url: '/admin/info',
+    url: '/admin/admins/info',
     method: 'get'
   })
 }
@@ -46,7 +46,7 @@ export function getAdminInfo() {
  */
 export function getAdminUserById(id) {
   return request({
-    url: `/admin/${id}`,
+    url: `/admin/admins/${id}`,
     method: 'get'
   })
 }

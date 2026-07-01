@@ -17,33 +17,33 @@
         <div class="grid-content bg-purple">
           <router-link :to="{path: 'bookIndex'}" exact>
             <a title="回到首页">【回到首页】</a>
-          </router-link>欢迎来到云香书屋&nbsp;&nbsp;&nbsp;
+          </router-link>娆㈣繋鏉ュ埌浜戦涔﹀眿&nbsp;&nbsp;&nbsp;
           <a
             v-if="user == null||user == ''||user == 'undefined'"
             @click="toLogin"
             style="color:#337ab7;cursor:pointer"
-          >请登录&nbsp;&nbsp;&nbsp;</a>
+          >璇风櫥褰?nbsp;&nbsp;&nbsp;</a>
           <a
             @click="toUserInfo"
             v-if="user != null&&user != ''&&user != 'undefined'"
             style="color:#337ab7;cursor:pointer"
           >{{user.username}}&nbsp;&nbsp;&nbsp;</a>
-          <a @click="toRegister" style="color:#337ab7;cursor:pointer">免费注册</a>&nbsp;&nbsp;&nbsp;
+          <a @click="toRegister" style="color:#337ab7;cursor:pointer">鍏嶈垂娉ㄥ唽</a>&nbsp;&nbsp;&nbsp;
           <a
             v-if="user != null&&user != ''&&user != 'undefined'"
             @click="logout"
             style="color:#337ab7;cursor:pointer"
-          >注销</a>&nbsp;&nbsp;&nbsp;
+          >娉ㄩ攢</a>&nbsp;&nbsp;&nbsp;
           <a
             v-if="user != null&&user != ''&&user != 'undefined'"
             @click="toOrderList"
             style="color:#337ab7;cursor:pointer"
-          >我的订单</a>&nbsp;&nbsp;&nbsp;
+          >鎴戠殑璁㈠崟</a>&nbsp;&nbsp;&nbsp;
           <a
             v-if="user != null&&user != ''&&user != 'undefined'"
             @click="toAdmin"
             style="color:#337ab7;cursor:pointer"
-          >进入后台管理页面</a>
+          >杩涘叆鍚庡彴绠＄悊椤甸潰</a>
         </div>
       </el-col>
     </el-row>
@@ -55,7 +55,7 @@
       <el-col :span="4">
         <div class="grid-content">
           <router-link :to="{path: 'bookIndex'}" exact>
-             <img style="width:160px;height:80px;" src="@/assets/book1.jpg" title="回到首页">
+             <img style="width:160px;height:80px;" src="@/assets/img/book1.jpg" title="鍥炲埌棣栭〉">
           </router-link>
         </div>
       </el-col>
@@ -70,7 +70,7 @@
             class="btn btn-info"
           >
             <span class="glyphicon glyphicon-shopping-cart"></span>
-            我的购物车
+            鎴戠殑璐墿杞?
           </button>
           <button
             v-if="user != null&&user != ''&&user != 'undefined'"
@@ -80,7 +80,7 @@
             class="btn btn-info"
           >
             <span class="glyphicon glyphicon-shopping-cart"></span>
-            我的订单
+            鎴戠殑璁㈠崟
           </button>
         </div>
       </el-col>
@@ -96,7 +96,7 @@
           <div style="height:1px;background-color:#ffffff;margin-top:10px"></div>
           <div class="row" id="breadcrumb" style="margin-bottom:40px">
             <a>
-              <b>图书</b>
+              <b>鍥句功</b>
             </a>
             <span>&gt;</span>
             <a
@@ -129,22 +129,22 @@
         </div>
         <div class="book_info_base">
           <span class="book_info_span">
-            作者
-            <a>{{book.bookInfo.author}}</a>著，
-            <a>{{book.bookInfo.press}}</a>&nbsp;出品
+            浣滆€?
+            <a>{{book.bookInfo.author}}</a>钁楋紝
+            <a>{{book.bookInfo.press}}</a>&nbsp;鍑哄搧
           </span>
           <span class="book_info_span">
-            出版社：
+            鍑虹増绀撅細
             <a href target="_blank">{{book.bookInfo.press}}</a>
           </span>
         </div>
         <div class="book_price">
-          <p class="what_price">特价</p>
+          <p class="what_price">鐗逛环</p>
           <p class="price_info">
-            <span class="rob" style="font-size: 30px;">￥{{ $formatPrice(book.bookInfo.price) }}</span>
-            <span style="color: red;">({{book.bookInfo.discount}}折扣)</span>
-            <span>定价:</span>
-            <span class="oprice">￥{{ $formatPrice(book.bookInfo.marketPrice) }}</span>
+            <span class="rob" style="font-size: 30px;">锟{ $formatPrice(book.bookInfo.price) }}</span>
+            <span style="color: red;">({{book.bookInfo.discount}}鎶樻墸)</span>
+            <span>瀹氫环:</span>
+            <span class="oprice">锟{ $formatPrice(book.bookInfo.marketPrice) }}</span>
           </p>
         </div>
 
@@ -157,17 +157,17 @@
           <div class="buy_div">
             <div class="cart">
               <a href="javascript:void(0);" @click="addCart(book.bookInfo.bookId)" class="add_cart">
-                <i class="cart_icon"></i> 加入购物车
+                <i class="cart_icon"></i> 鍔犲叆璐墿杞?
               </a>
             </div>
           </div>
           <!--<div class="buy_div buy_now_div">
-                    <a href="javascript:void(0);" onclick="buyNow(108)" class="buy_now">立即购买</a>
+                    <a href="javascript:void(0);" onclick="buyNow(108)" class="buy_now">绔嬪嵆璐拱</a>
           </div>-->
           <div class="clear"></div>
           <div class="buy_tip">
-            每账户最多可购买
-            <b>10</b>件
+            姣忚处鎴锋渶澶氬彲璐拱
+            <b>10</b>浠?
           </div>
         </div>
       </el-col>
@@ -179,7 +179,7 @@
       <el-col :span="4">
         <div class="grid-content">
           <div class="product_left">
-            <h3 style>热门推荐</h3>
+            <h3 style>鐑棬鎺ㄨ崘</h3>
             <ul class="product_left_ul">
               <li class="product_li">
                 <a class="img">
@@ -197,26 +197,26 @@
         <div class="content">
           <div id="book_detail_content" class="nav_content" style="display: block;">
             <ul id="key">
-              <li>开 本：{{book.bookInfo.size}}</li>
-              <li>纸 张：胶版纸</li>
-              <li>包 装：{{book.bookInfo.packStyle}}</li>
-              <li>是否套装：否</li>
-              <li>国际标准书号ISBN：{{book.bookInfo.isbn}}</li>
+              <li>寮€ 鏈細{{book.bookInfo.size}}</li>
+              <li>纸张：胶版纸</li>
+              <li>鍖?瑁咃細{{book.bookInfo.packStyle}}</li>
+              <li>鏄惁濂楄锛氬惁</li>
+              <li>鍥介檯鏍囧噯涔﹀彿ISBN锛歿{book.bookInfo.isbn}}</li>
             </ul>
             <div id="detail" class="section">
               <div id="bookDetail" class="section">
                 <div class="title">
-                  <span class="title_span">书籍详情</span>
+                  <span class="title_span">涔︾睄璇︽儏</span>
                 </div>
                 <p>{{book.bookInfo.detail}}</p>
               </div>
 
               <div id="feature" class="section">
                 <div class="title">
-                  <span class="title_span">产品特色</span>
+                  <span class="title_span">浜у搧鐗硅壊</span>
                 </div>
                 <p>
-                  <img src="@/assets/book3_1.jpg">
+                  <img src="@/assets/img/book3_1.jpg">
                 </p>
               </div>
               <div class="abstract">
@@ -456,7 +456,7 @@ a {
 }
 .title {
   height: 25px;
-  font-family: "新宋体";
+  font-family: "Microsoft Yahei";
   border-left: 2px solid #00bfff;
   margin-bottom: 10px;
 }
@@ -548,21 +548,23 @@ export default {
       });
     },
     addCart(bookId) {
-      console.log("加入购物车, bookId:", bookId);
+          console.log("加入购物车 bookId:", bookId);
       this.$axios
-        .get("/cart/addition", {
-          params: { bookId, buyNum: 1 },
+        .post("/api/user/cart", {
+          goodsId: bookId,
+          num: 1
+        }, {
           withCredentials: true
         })
         .then(res => {
-          console.log("加入购物车成功:", res);
+          console.log("鍔犲叆璐墿杞︽垚鍔?", res);
           ElMessage.success("加入购物车成功");
           this.$router.push({
             path: "shoppingCart"
           });
         })
         .catch(err => {
-          console.error("加入购物车失败:", err);
+          console.error("鍔犲叆璐墿杞﹀け璐?", err);
           ElMessage.error("加入购物车失败，请稍后重试");
         });
     },
@@ -583,7 +585,7 @@ export default {
       this.$router.push('/admin');
     },
     logout() {
-      this.$axios.get("/user/logoutnew").then(res => {
+      this.$axios.get("/api/user/auth/logout").then(res => {
         if (res.data == "logoutnew") {
           storage.set("user", "");
           delCookie('userId');
@@ -609,7 +611,7 @@ export default {
       });
     },
     getBookInfo() {
-      this.$axios.get("/book/getInfo/" + this.bookId).then(res => {
+      this.$axios.get("/api/user/books/" + this.bookId).then(res => {
         this.book = res.data;
       });
     },

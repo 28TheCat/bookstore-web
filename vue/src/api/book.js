@@ -7,7 +7,7 @@ import request from '@/utils/request'
  */
 export function getBookList(query) {
   return request({
-    url: '/admin/book/list',
+    url: '/admin/books',
     method: 'get',
     params: query
   })
@@ -20,7 +20,7 @@ export function getBookList(query) {
  */
 export function getBookById(id) {
   return request({
-    url: `/admin/book/${id}`,
+    url: `/admin/books/${id}`,
     method: 'get'
   })
 }
@@ -32,7 +32,7 @@ export function getBookById(id) {
  */
 export function addBook(data) {
   return request({
-    url: '/admin/book',
+    url: '/admin/books',
     method: 'post',
     data
   })
@@ -46,7 +46,7 @@ export function addBook(data) {
  */
 export function updateBook(id, data) {
   return request({
-    url: `/admin/book/${id}`,
+    url: `/admin/books/${id}`,
     method: 'put',
     data
   })
@@ -59,7 +59,7 @@ export function updateBook(id, data) {
  */
 export function deleteBook(id) {
   return request({
-    url: `/admin/book/${id}`,
+    url: `/admin/books/${id}`,
     method: 'delete'
   })
 }

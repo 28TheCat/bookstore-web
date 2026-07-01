@@ -1,26 +1,16 @@
-import request from '@/utils/request'
+import { request } from '@/api/request'
 
 export function login(username, password) {
-  return request({
-    url: '/auth/login',
-    method: 'post',
-    data: {
-      username,
-      password
-    }
+  return request.post('/user/auth/login', {
+    username,
+    password
   })
 }
 
 export function logout() {
-  return request({
-    url: '/auth/logout',
-    method: 'post'
-  })
+  return request.post('/user/auth/logout')
 }
 
 export function getMe() {
-  return request({
-    url: '/auth/me',
-    method: 'get'
-  })
+  return request.get('/user/auth/me')
 }

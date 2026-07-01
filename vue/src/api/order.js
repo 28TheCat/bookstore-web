@@ -7,7 +7,7 @@ import request from '@/utils/request'
  */
 export function getOrderList(query) {
   return request({
-    url: '/admin/order/list',
+    url: '/admin/orders',
     method: 'get',
     params: query
   })
@@ -20,7 +20,7 @@ export function getOrderList(query) {
  */
 export function getOrderById(id) {
   return request({
-    url: `/admin/order/${id}`,
+    url: `/admin/orders/${id}`,
     method: 'get'
   })
 }
@@ -33,7 +33,7 @@ export function getOrderById(id) {
  */
 export function updateOrderStatus(id, status) {
   return request({
-    url: `/admin/order/status`,
+    url: `/admin/orders/status`,
     method: 'put',
     data: {
       id,

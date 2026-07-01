@@ -7,12 +7,12 @@
       <el-col :span="2"><div class="grid-content bg-purple-light"></div></el-col>
       <el-col :span="12">
         <div class="grid-content bg-purple">
-          <router-link :to="{path: 'bookIndex'}" exact>
+          <router-link :to="{ path: 'bookIndex' }" exact>
             <a title="回到首页">【回到首页】</a>
           </router-link>
           欢迎来到云香书屋&nbsp;&nbsp;&nbsp;
           <a v-if="!user" @click="handleLogin" style="color:#337ab7;cursor:pointer">请登录&nbsp;&nbsp;&nbsp;</a>
-          <a @click="handleUserInfo" v-if="user" style="color:#337ab7;cursor:pointer">{{user.username}}&nbsp;&nbsp;&nbsp;</a>
+          <a @click="handleUserInfo" v-if="user" style="color:#337ab7;cursor:pointer">{{ user.username }}&nbsp;&nbsp;&nbsp;</a>
           <a @click="handleRegister" style="color:#337ab7;cursor:pointer">免费注册</a>&nbsp;&nbsp;&nbsp;
           <a v-if="user" @click="handleLogout" style="color:#337ab7;cursor:pointer">注销</a>&nbsp;&nbsp;&nbsp;
           <a v-if="user" @click="handleOrderList" style="color:#337ab7;cursor:pointer">我的订单</a>&nbsp;&nbsp;&nbsp;
@@ -25,8 +25,8 @@
       <el-col :span="4"><div class="grid-content"></div></el-col>
       <el-col :span="4">
         <div class="grid-content">
-          <router-link :to="{path: 'bookIndex'}" exact>
-            <img style="width:160px;height:80px;" src="@/assets/book1.jpg" title="回到首页">
+          <router-link :to="{ path: 'bookIndex' }" exact>
+            <img style="width:160px;height:80px;" src="@/assets/img/book1.jpg" title="回到首页">
           </router-link>
         </div>
       </el-col>
@@ -52,11 +52,11 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import axios from 'axios'
-import Storage from '../libs/storage.js'
-import { delCookie } from '../util/index.js'
-import { useUserStore } from '../stores/userStore.js'
+import Storage from '@/libs/storage'
+import { delCookie } from '@/util'
+import { useUserStore } from '@/stores/userStore'
 
-const props = defineProps({
+defineProps({
   user: {
     type: Object,
     default: null
@@ -79,7 +79,7 @@ const handleRegister = () => {
 }
 
 const handleLogout = () => {
-  axios.get('/user/logoutnew').then(res => {
+  axios.get('/api/user/auth/logout').then(res => {
     if (res.data === 'logoutnew') {
       Storage.remove('user')
       Storage.remove('sessionId')
@@ -106,5 +106,5 @@ const handleShoppingCart = () => {
 </script>
 
 <style scoped>
-@import url('../assets/styles/cart-common.css');
+@import url('@/assets/css/cart-common.css');
 </style>

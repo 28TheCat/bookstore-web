@@ -8,11 +8,11 @@
     <div class="grid-content">
         <div style="height:1px;background-color:#ffffff;margin-top:10px"></div>
 
-        <!-- 收货人信息 -->
+        <!-- 鏀惰揣浜轰俊鎭?-->
         <div class="receiver-info" style="width: 1050px; margin: 20px auto; padding: 15px 20px; border: 1px solid #ccc; border-radius: 8px; background-color: #fff;">
             <div style="display: flex; align-items: center;">
                 <span style="font-size: 16px; font-weight: bold; color: #333; margin-right: 20px;">
-                    <i class="el-icon-user"></i> 收货人信息
+                    <i class="el-icon-user"></i> 鏀惰揣浜轰俊鎭?
                 </span>
                 <span v-if="receiverInfo" style="display: flex; gap: 30px; flex-wrap: wrap;">
                     <span><span style="color: #666;">姓名：</span><span style="font-weight: 500;">{{ receiverInfo.nickname || receiverInfo.username }}</span></span>
@@ -43,7 +43,7 @@
                 <a @click="clearCartBooks(cartBooks)">清空购物车</a>
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                 <router-link :to="{path: 'bookIndex'}" exact>
-                    继续购物
+                    缁х画璐墿
                 </router-link>
             </div>
             <div id="shopping_total">
@@ -90,15 +90,15 @@ export default {
     } else {
       this.getCart();
     }
-    // 获取收货人信息
+    // 鑾峰彇鏀惰揣浜轰俊鎭?
     this.getReceiverInfo();
   },
   methods: {
-    // 检测后端返回是否为登录页面或未授权响应（会话失效）
+    // 妫€娴嬪悗绔繑鍥炴槸鍚︿负鐧诲綍椤甸潰鎴栨湭鎺堟潈鍝嶅簲锛堜細璇濆け鏁堬級
     isSessionExpiredResponse(resp) {
       try {
         if (!resp) return false;
-        // axios 成功返回的 resp.data 可能是字符串（登录页 HTML）或对象 {code:401}
+        // axios 鎴愬姛杩斿洖鐨?resp.data 鍙兘鏄瓧绗︿覆锛堢櫥褰曢〉 HTML锛夋垨瀵硅薄 {code:401}
         const d = resp.data;
         if (!d) return false;
         if (typeof d === 'string') {
@@ -107,7 +107,7 @@ export default {
         }
         if (typeof d === 'object') {
           if (d.code === 401) return true;
-          if (d.message && d.message.indexOf('登录') >= 0) return true;
+          if (d.message && d.message.indexOf('鐧诲綍') >= 0) return true;
         }
       } catch (e) {
         // ignore
@@ -116,12 +116,12 @@ export default {
     },
 
     handleSessionExpired(msg) {
-      // 防止重复跳转
+      // 闃叉閲嶅璺宠浆
       if (window.__relocatingToLogin) return;
       window.__relocatingToLogin = true;
-      alert(msg || '登录状态已失效，请重新登录');
+      alert(msg || '鐧诲綍鐘舵€佸凡澶辨晥锛岃閲嶆柊鐧诲綍');
       setTimeout(() => {
-        // 使用 replace 避免历史堆栈导致循环
+        // 浣跨敤 replace 閬垮厤鍘嗗彶鍫嗘爤瀵艰嚧寰幆
         window.location.replace('/bookmall/page/login');
       }, 1500);
     },
@@ -161,17 +161,17 @@ export default {
         const data = {
             bookId: bookId
         };
-        this.$axios.post("/cart/checkBook",data,{withCredentials : true}).then(res=>{
+        this.$axios.get("/api/user/cart",{params: data, withCredentials : true}).then(res=>{
             if (this.isSessionExpiredResponse(res)) {
-              this.handleSessionExpired('登录状态已失效，无法修改购物车');
+              this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛屾棤娉曚慨鏀硅喘鐗╄溅');
               return;
             }
             this.cartBooks.total = res.data.data.total;
         }).catch(err => {
             if (err && err.response && err.response.status === 401) {
-              this.handleSessionExpired('登录状态已失效，无法修改购物车');
+              this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛屾棤娉曚慨鏀硅喘鐗╄溅');
             } else {
-              console.error('更新购物车选中状态失败:', err);
+              console.error('鏇存柊璐墿杞﹂€変腑鐘舵€佸け璐?', err);
             }
         });
     },
@@ -184,34 +184,34 @@ export default {
       });
     },
     clearCartBooks(cart){
-        this.$axios.get("/cart/clear",{withCredentials : true}).then(res=>{
+        this.$axios.delete("/api/user/cart/batch",{data: this.checkData, withCredentials : true}).then(res=>{
             if (this.isSessionExpiredResponse(res)) {
-              this.handleSessionExpired('登录状态已失效，无法清空购物车');
+              this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛屾棤娉曟竻绌鸿喘鐗╄溅');
               return;
             }
             this.cartBooks = res.data;
-            this.$message.success('购物车已清空');
+            this.$message.success('璐墿杞﹀凡娓呯┖');
         }).catch(err => {
             if (err && err.response && err.response.status === 401) {
-              this.handleSessionExpired('登录状态已失效，无法清空购物车');
+              this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛屾棤娉曟竻绌鸿喘鐗╄溅');
             } else {
               this.$message.error('清空购物车失败，请重试');
             }
         });
     },
     deleteCartItem(ob){
-        this.$axios.get("/cart/deletion/"+ob.bookInfo.bookId,{withCredentials : true}).then(res=>{
+        this.$axios.delete("/api/user/cart/"+(ob.id || ob.bookInfo.bookId),{withCredentials : true}).then(res=>{
             if (this.isSessionExpiredResponse(res)) {
-              this.handleSessionExpired('登录状态已失效，无法删除购物车商品');
+              this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛屾棤娉曞垹闄よ喘鐗╄溅鍟嗗搧');
               return;
             }
             this.cartBooks = res.data;
             this.$message.success('商品已删除');
         }).catch(err => {
             if (err && err.response && err.response.status === 401) {
-              this.handleSessionExpired('登录状态已失效，无法删除购物车商品');
+              this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛屾棤娉曞垹闄よ喘鐗╄溅鍟嗗搧');
             } else {
-              this.$message.error('删除商品失败，请重试');
+              this.$message.error('鍒犻櫎鍟嗗搧澶辫触锛岃閲嶈瘯');
             }
         });
     },
@@ -220,16 +220,16 @@ export default {
             bookId: ob.bookInfo.bookId,
             newNum: ob.buyNum + 1
         };
-        this.$axios.post("/cart/buy/num/update",data,{withCredentials : true}).then(res=>{
+        this.$axios.put("/api/user/cart/"+data.bookId,null,{params: { num: data.newNum }, withCredentials : true}).then(res=>{
             if (this.isSessionExpiredResponse(res)) {
-              this.handleSessionExpired('登录状态已失效，无法修改购物车');
+              this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛屾棤娉曚慨鏀硅喘鐗╄溅');
               return;
             }
             this.cartBooks = res.data;
         }).catch(err => {
-            // 如果后端返回401会走这里，统一处理
+            // 濡傛灉鍚庣杩斿洖401浼氳蛋杩欓噷锛岀粺涓€澶勭悊
             if (err && err.response && err.response.status === 401) {
-              this.handleSessionExpired('登录状态已失效，无法修改购物车');
+              this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛屾棤娉曚慨鏀硅喘鐗╄溅');
             }
         });
     },
@@ -241,15 +241,15 @@ export default {
         bookId: ob.bookInfo.bookId,
         newNum: ob.buyNum - 1
       };
-      this.$axios.post("/cart/buy/num/update", data, { withCredentials: true }).then(res => {
+      this.$axios.put("/api/user/cart/"+data.bookId, null, { params: { num: data.newNum }, withCredentials: true }).then(res => {
         if (this.isSessionExpiredResponse(res)) {
-          this.handleSessionExpired('登录状态已失效，无法修改购物车');
+          this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛屾棤娉曚慨鏀硅喘鐗╄溅');
           return;
         }
         this.cartBooks = res.data;
       }).catch(err => {
         if (err && err.response && err.response.status === 401) {
-          this.handleSessionExpired('登录状态已失效，无法修改购物车');
+          this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛屾棤娉曚慨鏀硅喘鐗╄溅');
         }
       });
     },
@@ -269,15 +269,15 @@ export default {
         bookId: ob.bookInfo.bookId,
         newNum: newNum
       };
-      this.$axios.post("/cart/buy/num/update", data, { withCredentials: true }).then(res => {
+      this.$axios.put("/api/user/cart/"+data.bookId, null, { params: { num: data.newNum }, withCredentials: true }).then(res => {
         if (this.isSessionExpiredResponse(res)) {
-          this.handleSessionExpired('登录状态已失效，无法修改购物车');
+          this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛屾棤娉曚慨鏀硅喘鐗╄溅');
           return;
         }
         this.cartBooks = res.data;
       }).catch(err => {
         if (err && err.response && err.response.status === 401) {
-          this.handleSessionExpired('登录状态已失效，无法修改购物车');
+          this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛屾棤娉曚慨鏀硅喘鐗╄溅');
         }
       });
     },
@@ -298,7 +298,7 @@ export default {
       this.$router.push('/admin');
     },
     logout() {
-      this.$axios.get("/user/logoutnew").then(res => {
+      this.$axios.get("/api/user/auth/logout").then(res => {
         if (res.data == "logoutnew") {
           storage.set("user", "");
           delCookie('userId');
@@ -344,11 +344,11 @@ export default {
       }
     },
     getCart() {
-      console.log("开始获取购物车数据...");
-      this.$axios.get("/cart/getCart", { withCredentials: true }).then(res => {
-        console.log("购物车数据:", res.data);
+      console.log("寮€濮嬭幏鍙栬喘鐗╄溅鏁版嵁...");
+      this.$axios.get("/api/user/cart", { withCredentials: true }).then(res => {
+        console.log("璐墿杞︽暟鎹?", res.data);
         if (this.isSessionExpiredResponse(res)) {
-          this.handleSessionExpired('登录状态已失效，请重新登录');
+          this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛岃閲嶆柊鐧诲綍');
           return;
         }
         this.cartBooks = res.data || { cartItems: {}, total: 0 };
@@ -356,24 +356,24 @@ export default {
         for (let bookId in this.cartBooks.cartItems) {
           this.checkData.push(bookId);
         }
-        console.log("购物车商品:", this.cartBooks);
+        console.log("璐墿杞﹀晢鍝?", this.cartBooks);
       }).catch(e => {
-        console.error("获取购物车失败:", e);
+        console.error("鑾峰彇璐墿杞﹀け璐?", e);
       });
     },
     getReceiverInfo() {
-      console.log("开始获取收货人信息...");
-      this.$axios.get("/user/getCurrentUser", { withCredentials: true }).then(res => {
-        console.log("收货人信息:", res.data);
+      console.log("寮€濮嬭幏鍙栨敹璐т汉淇℃伅...");
+      this.$axios.get("/api/user/profile", { withCredentials: true }).then(res => {
+        console.log("鏀惰揣浜轰俊鎭?", res.data);
         if (res.data && res.data.code === 200) {
           this.receiverInfo = res.data.data;
         } else {
           console.log("获取收货人信息失败或用户未登录");
         }
       }).catch(e => {
-        console.error("获取收货人信息失败:", e);
+        console.error("鑾峰彇鏀惰揣浜轰俊鎭け璐?", e);
         if (e && e.response && e.response.status === 401) {
-          this.handleSessionExpired('登录状态已失效，请重新登录');
+          this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛岃閲嶆柊鐧诲綍');
         }
       });
     },
@@ -382,16 +382,16 @@ export default {
         bookIds: this.bookIds.split(",")
       };
       this.$axios
-        .post("/cart/orderCart", data, { withCredentials: true })
+        .get("/api/user/cart", { params: data, withCredentials: true })
         .then(res => {
           if (this.isSessionExpiredResponse(res)) {
-            this.handleSessionExpired('登录状态已失效，请重新登录');
+            this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛岃閲嶆柊鐧诲綍');
             return;
           }
           this.cartBooks = res.data.data;
         }).catch(err => {
           if (err && err.response && err.response.status === 401) {
-            this.handleSessionExpired('登录状态已失效，请重新登录');
+            this.handleSessionExpired('鐧诲綍鐘舵€佸凡澶辨晥锛岃閲嶆柊鐧诲綍');
           }
         });
     },
@@ -401,31 +401,31 @@ export default {
         return;
       }
 
-      // 先创建订单
+      // 鍏堝垱寤鸿鍗?
       const createOrderData = {
         express: "标准快递",
         payMethod: 1,
         status: 0
       };
 
-      this.$confirm("确认下单", "提示", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
+      this.$confirm("纭涓嬪崟", "鎻愮ず", {
+        confirmButtonText: "纭畾",
+        cancelButtonText: "鍙栨秷",
         type: "warning"
       }).then(() => {
-        // 用户确认 → 创建订单
-        this.$axios.post("/order/createOrder", createOrderData, { withCredentials: true }).then(res => {
+        // 鐢ㄦ埛纭 鈫?鍒涘缓璁㈠崟
+        this.$axios.post("/api/user/orders", createOrderData, { withCredentials: true }).then(res => {
           if (this.isSessionExpiredResponse(res)) {
-            this.handleSessionExpired('登录状态已失效，无法创建订单');
+              this.handleSessionExpired('登录状态已失效，无法创建订单');
             return;
           }
 
-          // 检查 BSResult 响应
+          // 妫€鏌?BSResult 鍝嶅簲
           if (res.data && res.data.code === 200 && res.data.data) {
-            this.$message.success('订单创建成功');
+            this.$message.success('璁㈠崟鍒涘缓鎴愬姛');
 
-            // 订单创建成功后，进行支付
-            // 注意：res.data.data 是一个 order 对象，需要获取 orderId
+            // 璁㈠崟鍒涘缓鎴愬姛鍚庯紝杩涜鏀粯
+            // 娉ㄦ剰锛歳es.data.data 鏄竴涓?order 瀵硅薄锛岄渶瑕佽幏鍙?orderId
             const orderId = res.data.data.orderId || res.data.data;
             const payOrderData = {
               orderId: orderId,
@@ -433,19 +433,19 @@ export default {
             };
 
             this.$confirm("订单已创建，现在进行支付？", "提示", {
-              confirmButtonText: "立即支付",
-              cancelButtonText: "稍后支付",
+              confirmButtonText: "绔嬪嵆鏀粯",
+              cancelButtonText: "绋嶅悗鏀粯",
               type: "warning"
             }).then(() => {
-              // 用户确认支付
-              this.$axios.post("/order/payOrder", payOrderData, { withCredentials: true }).then(payRes => {
+              // 鐢ㄦ埛纭鏀粯
+              this.$axios.put(`/api/user/orders/${orderId}/pay`, payOrderData, { withCredentials: true }).then(payRes => {
                 if (this.isSessionExpiredResponse(payRes)) {
                   this.handleSessionExpired('登录状态已失效，无法支付');
                   return;
                 }
 
                 if (payRes.data && payRes.data.code === 200) {
-                  this.$message.success('支付成功');
+                  this.$message.success('鏀粯鎴愬姛');
                   setTimeout(() => {
                     this.$router.push({
                       path: "orderList"
@@ -453,18 +453,18 @@ export default {
                   }, 1500);
                 } else {
                   console.warn('payOrder unexpected response:', payRes);
-                  this.$message.error('支付失败，请稍后重试');
+                  this.$message.error('鏀粯澶辫触锛岃绋嶅悗閲嶈瘯');
                 }
               }).catch(err => {
                 if (err && err.response && err.response.status === 401) {
                   this.handleSessionExpired('登录状态已失效，无法支付');
                   return;
                 }
-                console.error('支付错误:', err);
+                console.error('鏀粯閿欒:', err);
                 this.$message.error('支付时发生错误，请稍后重试');
               });
             }).catch(() => {
-              // 用户选择稍后支付
+              // 鐢ㄦ埛閫夋嫨绋嶅悗鏀粯
               this.$message.info('订单已保存，您可以稍后在订单列表中进行支付');
               setTimeout(() => {
                 this.$router.push({
@@ -474,7 +474,7 @@ export default {
             });
           } else {
             console.warn('createOrder unexpected response:', res);
-            const errMsg = res.data && res.data.msg ? res.data.msg : '创建订单失败，请稍后重试';
+            const errMsg = res.data && res.data.msg ? res.data.msg : '鍒涘缓璁㈠崟澶辫触锛岃绋嶅悗閲嶈瘯';
             this.$message.error(errMsg);
           }
         }).catch(err => {
@@ -482,11 +482,11 @@ export default {
             this.handleSessionExpired('登录状态已失效，无法创建订单');
             return;
           }
-          console.error('创建订单错误:', err);
+          console.error('鍒涘缓璁㈠崟閿欒:', err);
           this.$message.error('创建订单时发生错误，请稍后重试');
         });
       }).catch(() => {
-        // 用户取消
+        // 鐢ㄦ埛鍙栨秷
         this.$message.info('已取消下单');
       });
     }
@@ -495,7 +495,7 @@ export default {
 </script>
 
 <style scoped>
-@import url('../assets/styles/cart-common.css');
+@import url('@/assets/css/cart-common.css');
 
 /* ShoppingCart specific styles */
 .el-input-number {

@@ -1,45 +1,27 @@
 // 管理员图书相关API
-import request from '@/utils/request'
+import { request } from '@/api/request'
 
 // 获取图书列表
 export function getBookList(params) {
-  return request({
-    url: '/admin/books',
-    method: 'get',
-    params
-  })
+  return request.get('/admin/books', params)
 }
 
 // 添加图书
 export function addBook(data) {
-  return request({
-    url: '/admin/books',
-    method: 'post',
-    data
-  })
+  return request.post('/admin/books', data)
 }
 
 // 更新图书
 export function updateBook(id, data) {
-  return request({
-    url: `/admin/books/${id}`,
-    method: 'put',
-    data
-  })
+  return request.put(`/admin/books/${id}`, data)
 }
 
 // 删除图书
 export function deleteBook(id) {
-  return request({
-    url: `/admin/books/${id}`,
-    method: 'delete'
-  })
+  return request.delete(`/admin/books/${id}`)
 }
 
 // 获取图书详情
 export function getBookDetail(id) {
-  return request({
-    url: `/admin/books/${id}`,
-    method: 'get'
-  })
+  return request.get(`/admin/books/${id}`)
 }

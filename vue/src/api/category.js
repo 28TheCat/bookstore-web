@@ -7,7 +7,7 @@ import request from '@/utils/request'
  */
 export function getCategoryList(query) {
   return request({
-    url: '/admin/category/list',
+    url: '/admin/categories',
     method: 'get',
     params: query
   })
@@ -20,7 +20,7 @@ export function getCategoryList(query) {
  */
 export function getCategoryById(id) {
   return request({
-    url: `/admin/category/${id}`,
+    url: `/admin/categories/${id}`,
     method: 'get'
   })
 }
@@ -32,7 +32,7 @@ export function getCategoryById(id) {
  */
 export function addCategory(data) {
   return request({
-    url: '/admin/category',
+    url: '/admin/categories',
     method: 'post',
     data
   })
@@ -46,7 +46,7 @@ export function addCategory(data) {
  */
 export function updateCategory(id, data) {
   return request({
-    url: `/admin/category/${id}`,
+    url: `/admin/categories/${id}`,
     method: 'put',
     data
   })
@@ -59,7 +59,7 @@ export function updateCategory(id, data) {
  */
 export function deleteCategory(id) {
   return request({
-    url: `/admin/category/${id}`,
+    url: `/admin/categories/${id}`,
     method: 'delete'
   })
 }

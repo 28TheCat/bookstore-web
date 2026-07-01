@@ -148,7 +148,7 @@ export default defineComponent({
 
     const getBooks = () => {
       loading.value = true
-      proxy.$axios.get('/newBooks').then((res) => {
+      proxy.$axios.get('/api/user/books/new').then((res) => {
         books.value = Array.isArray(res.data) ? res.data : []
       }).finally(() => {
         loading.value = false
